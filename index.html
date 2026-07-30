@@ -3,26 +3,26 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Cornerstone Construction &amp; Design</title>
+  <title>Henry and Sergi Remodeling</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <header class="site-header">
     <div class="container header-inner">
-      <span class="logo">Cornerstone</span>
+      <span class="logo">Henry and Sergi Remodeling</span>
       <nav>
         <a href="#services">Services</a>
-        <a href="#projects">Projects</a>
-        <a href="#contact">Contact</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#estimate">Get an Estimate</a>
       </nav>
     </div>
   </header>
 
   <section class="hero">
     <div class="container">
-      <h1>Building spaces that last.</h1>
-      <p>Full-service construction and design for residential and commercial projects.</p>
-      <a class="cta" href="#contact">Get a Quote</a>
+      <h1>Remodeling done right.</h1>
+      <p>Full-service remodeling and renovation for homes and businesses.</p>
+      <a class="cta" href="#estimate">Request an Estimate</a>
     </div>
   </section>
 
@@ -31,12 +31,12 @@
       <h2>Services</h2>
       <div class="cards">
         <div class="card">
-          <h3>Design</h3>
-          <p>Architectural planning and interior design tailored to your space and budget.</p>
+          <h3>Kitchens &amp; Baths</h3>
+          <p>Full remodels, cabinetry, tile, and fixtures done to last.</p>
         </div>
         <div class="card">
-          <h3>Construction</h3>
-          <p>Ground-up builds and renovations handled by licensed, insured crews.</p>
+          <h3>Additions &amp; Renovations</h3>
+          <p>Room additions, basement finishing, and whole-home renovations.</p>
         </div>
         <div class="card">
           <h3>Project Management</h3>
@@ -46,26 +46,45 @@
     </div>
   </section>
 
-  <section id="projects" class="section alt">
+  <section id="gallery" class="section alt">
     <div class="container">
-      <h2>Recent Projects</h2>
-      <p class="placeholder">Project gallery coming soon.</p>
+      <h2>Before &amp; After</h2>
+      <div id="gallery-grid" class="gallery-grid"></div>
     </div>
   </section>
 
-  <section id="contact" class="section">
+  <div id="lightbox" class="lightbox">
+    <button id="lightbox-close" class="lightbox-close" aria-label="Close">&times;</button>
+    <button id="lightbox-prev" class="lightbox-nav lightbox-prev" aria-label="Previous photo">&#10094;</button>
+    <img id="lightbox-img" src="" alt="">
+    <button id="lightbox-next" class="lightbox-nav lightbox-next" aria-label="Next photo">&#10095;</button>
+  </div>
+
+  <section id="estimate" class="section">
     <div class="container">
-      <h2>Contact Us</h2>
-      <p>Ready to start your project? Reach out for a free consultation.</p>
-      <p><strong>Email:</strong> hello@cornerstone-example.com<br>
-         <strong>Phone:</strong> (555) 123-4567</p>
+      <h2>Request an Estimate</h2>
+      <p>Tell us about your project and we'll get back to you.</p>
+      <form id="estimate-form" class="estimate-form">
+        <label for="name">Name</label>
+        <input type="text" id="name" name="name" required>
+
+        <label for="phone">Phone</label>
+        <input type="tel" id="phone" name="phone">
+
+        <label for="details">Project Details</label>
+        <textarea id="details" name="details" rows="5" required></textarea>
+
+        <button type="submit" class="cta">Send Request</button>
+      </form>
     </div>
   </section>
 
   <footer class="site-footer">
     <div class="container">
-      <p>&copy; 2026 Cornerstone Construction &amp; Design. All rights reserved.</p>
+      <p>&copy; 2026 Henry and Sergi Remodeling. All rights reserved.</p>
     </div>
   </footer>
+
+  <script src="script.js"></script>
 </body>
 </html>

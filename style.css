@@ -119,6 +119,144 @@ nav a:hover {
   font-style: italic;
 }
 
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+}
+
+.gallery-pair {
+  display: flex;
+  flex-wrap: wrap;
+  border: 1px solid #e4e7eb;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #fff;
+}
+
+.gallery-pair img {
+  width: 50%;
+  height: 180px;
+  object-fit: cover;
+  display: block;
+  cursor: zoom-in;
+}
+
+.gallery-pair .gallery-labels {
+  display: flex;
+  border-top: 1px solid #e4e7eb;
+}
+
+.gallery-pair .gallery-labels span {
+  flex: 1;
+  text-align: center;
+  padding: 6px 0;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--color-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.gallery-pair .gallery-labels span:first-child {
+  border-right: 1px solid #e4e7eb;
+}
+
+.estimate-form {
+  display: flex;
+  flex-direction: column;
+  max-width: 480px;
+  gap: 6px;
+  margin-top: 24px;
+}
+
+.estimate-form label {
+  font-weight: 600;
+  margin-top: 12px;
+}
+
+.estimate-form input,
+.estimate-form textarea {
+  font: inherit;
+  padding: 10px 12px;
+  border: 1px solid #cbd2d9;
+  border-radius: 6px;
+}
+
+.estimate-form button {
+  margin-top: 20px;
+  align-self: flex-start;
+  border: none;
+  cursor: pointer;
+  font: inherit;
+}
+
+.lightbox {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.85);
+  align-items: center;
+  justify-content: center;
+  padding: 40px;
+  cursor: zoom-out;
+  z-index: 100;
+}
+
+.lightbox.open {
+  display: flex;
+}
+
+.lightbox img {
+  max-width: 100%;
+  max-height: 100%;
+  border-radius: 4px;
+  cursor: default;
+}
+
+.lightbox-close,
+.lightbox-nav {
+  position: fixed;
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+  border: none;
+  cursor: pointer;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.lightbox-close:hover,
+.lightbox-nav:hover {
+  background: rgba(255, 255, 255, 0.25);
+}
+
+.lightbox-close {
+  top: 24px;
+  right: 24px;
+  width: 44px;
+  height: 44px;
+  font-size: 1.75rem;
+  line-height: 1;
+}
+
+.lightbox-nav {
+  top: 50%;
+  transform: translateY(-50%);
+  width: 52px;
+  height: 52px;
+  font-size: 1.25rem;
+}
+
+.lightbox-prev {
+  left: 24px;
+}
+
+.lightbox-next {
+  right: 24px;
+}
+
 .site-footer {
   border-top: 1px solid #e4e7eb;
   padding: 24px;
