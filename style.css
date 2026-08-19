@@ -162,6 +162,21 @@ nav a:hover {
   border-right: 1px solid #e4e7eb;
 }
 
+.best-shots-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+}
+
+.best-shots-grid img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  border-radius: 8px;
+  cursor: zoom-in;
+  display: block;
+}
+
 .estimate-form {
   display: flex;
   flex-direction: column;

@@ -1,9 +1,16 @@
 const ESTIMATE_EMAIL = "henrybrooks3rd@gmail.com";
 
-// Add a new project here (folder name under images/, display label, and how many
-// before{n}/after{n} pairs it has) to have it show up in the gallery automatically.
+// Add a new project here (folder name under images/before-after/, display label, and
+// how many before{n}/after{n} pairs it has) to have it show up in the gallery automatically.
 const GALLERY_PROJECTS = [
   { folder: "brooks-bathroom", label: "Brooks Bathroom", pairCount: 7, ext: "jpeg" },
+  { folder: "brooks-basement", label: "Brooks Basement", pairCount: 7, ext: "jpg" },
+];
+
+// Add a new project here (folder name under images/best-shots/, display label, and
+// how many shot{n} photos it has) to have it show up in the best shots gallery.
+const BEST_SHOTS_PROJECTS = [
+  { folder: "condo-remodel", label: "Condo Remodel", shotCount: 10, ext: "jpg" },
 ];
 
 function renderGallery() {
@@ -15,8 +22,8 @@ function renderGallery() {
       const pair = document.createElement("div");
       pair.className = "gallery-pair";
       pair.innerHTML = `
-        <img src="images/${project.folder}/before${i}.${project.ext}" alt="${project.label} - before ${i}" class="zoomable">
-        <img src="images/${project.folder}/after${i}.${project.ext}" alt="${project.label} - after ${i}" class="zoomable">
+        <img src="images/before-after/${project.folder}/before${i}.${project.ext}" alt="${project.label} - before ${i}" class="zoomable">
+        <img src="images/before-after/${project.folder}/after${i}.${project.ext}" alt="${project.label} - after ${i}" class="zoomable">
         <div class="gallery-labels">
           <span>Before</span>
           <span>After</span>
@@ -27,7 +34,23 @@ function renderGallery() {
   });
 }
 
+function renderBestShots() {
+  const grid = document.getElementById("best-shots-grid");
+  if (!grid) return;
+
+  BEST_SHOTS_PROJECTS.forEach((project) => {
+    for (let i = 1; i <= project.shotCount; i++) {
+      const img = document.createElement("img");
+      img.src = `images/best-shots/${project.folder}/shot-${i}.${project.ext}`;
+      img.alt = `${project.label} - photo ${i}`;
+      img.className = "zoomable best-shot";
+      grid.appendChild(img);
+    }
+  });
+}
+
 renderGallery();
+renderBestShots();
 
 const lightbox = document.getElementById("lightbox");
 const lightboxImg = document.getElementById("lightbox-img");
@@ -45,8 +68,8 @@ function showImage(index) {
   lightboxImg.alt = img.alt;
 }
 
-function openLightbox(index) {
-  galleryImages = Array.from(document.querySelectorAll("#gallery-grid .zoomable"));
+function openLightbox(container, index) {
+  galleryImages = Array.from(container.querySelectorAll(".zoomable"));
   showImage(index);
   lightbox.classList.add("open");
 }
@@ -55,10 +78,12 @@ function closeLightbox() {
   lightbox.classList.remove("open");
 }
 
-document.getElementById("gallery-grid").addEventListener("click", (event) => {
+document.addEventListener("click", (event) => {
   if (!event.target.classList.contains("zoomable")) return;
-  const images = Array.from(document.querySelectorAll("#gallery-grid .zoomable"));
-  openLightbox(images.indexOf(event.target));
+  const container = event.target.closest("#gallery-grid, #best-shots-grid");
+  if (!container) return;
+  const images = Array.from(container.querySelectorAll(".zoomable"));
+  openLightbox(container, images.indexOf(event.target));
 });
 
 lightboxClose.addEventListener("click", closeLightbox);
