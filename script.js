@@ -22,8 +22,8 @@ function renderGallery() {
       const pair = document.createElement("div");
       pair.className = "gallery-pair";
       pair.innerHTML = `
-        <img src="images/before-after/${project.folder}/before${i}.${project.ext}" alt="${project.label} - before ${i}" class="zoomable">
-        <img src="images/before-after/${project.folder}/after${i}.${project.ext}" alt="${project.label} - after ${i}" class="zoomable">
+        <img src="images/before-after/${project.folder}/before${i}.${project.ext}" alt="${project.label} - before ${i}" class="zoomable" loading="lazy">
+        <img src="images/before-after/${project.folder}/after${i}.${project.ext}" alt="${project.label} - after ${i}" class="zoomable" loading="lazy">
         <div class="gallery-labels">
           <span>Before</span>
           <span>After</span>
@@ -44,6 +44,7 @@ function renderBestShots() {
       img.src = `images/best-shots/${project.folder}/shot-${i}.${project.ext}`;
       img.alt = `${project.label} - photo ${i}`;
       img.className = "zoomable best-shot";
+      img.loading = "lazy";
       grid.appendChild(img);
     }
   });
@@ -53,76 +54,81 @@ renderGallery();
 renderBestShots();
 
 const lightbox = document.getElementById("lightbox");
-const lightboxImg = document.getElementById("lightbox-img");
-const lightboxClose = document.getElementById("lightbox-close");
-const lightboxPrev = document.getElementById("lightbox-prev");
-const lightboxNext = document.getElementById("lightbox-next");
 
-let galleryImages = [];
-let currentIndex = 0;
+if (lightbox) {
+  const lightboxImg = document.getElementById("lightbox-img");
+  const lightboxClose = document.getElementById("lightbox-close");
+  const lightboxPrev = document.getElementById("lightbox-prev");
+  const lightboxNext = document.getElementById("lightbox-next");
 
-function showImage(index) {
-  currentIndex = (index + galleryImages.length) % galleryImages.length;
-  const img = galleryImages[currentIndex];
-  lightboxImg.src = img.src;
-  lightboxImg.alt = img.alt;
+  let galleryImages = [];
+  let currentIndex = 0;
+
+  const showImage = (index) => {
+    currentIndex = (index + galleryImages.length) % galleryImages.length;
+    const img = galleryImages[currentIndex];
+    lightboxImg.src = img.src;
+    lightboxImg.alt = img.alt;
+  };
+
+  const openLightbox = (container, index) => {
+    galleryImages = Array.from(container.querySelectorAll(".zoomable"));
+    showImage(index);
+    lightbox.classList.add("open");
+  };
+
+  const closeLightbox = () => lightbox.classList.remove("open");
+
+  document.addEventListener("click", (event) => {
+    if (!event.target.classList.contains("zoomable")) return;
+    const container = event.target.closest("#gallery-grid, #best-shots-grid");
+    if (!container) return;
+    const images = Array.from(container.querySelectorAll(".zoomable"));
+    openLightbox(container, images.indexOf(event.target));
+  });
+
+  lightboxClose.addEventListener("click", closeLightbox);
+
+  lightbox.addEventListener("click", (event) => {
+    if (event.target === lightbox) closeLightbox();
+  });
+
+  lightboxPrev.addEventListener("click", (event) => {
+    event.stopPropagation();
+    showImage(currentIndex - 1);
+  });
+
+  lightboxNext.addEventListener("click", (event) => {
+    event.stopPropagation();
+    showImage(currentIndex + 1);
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (!lightbox.classList.contains("open")) return;
+    if (event.key === "Escape") closeLightbox();
+    if (event.key === "ArrowLeft") showImage(currentIndex - 1);
+    if (event.key === "ArrowRight") showImage(currentIndex + 1);
+  });
 }
 
-function openLightbox(container, index) {
-  galleryImages = Array.from(container.querySelectorAll(".zoomable"));
-  showImage(index);
-  lightbox.classList.add("open");
+const estimateForm = document.getElementById("estimate-form");
+
+if (estimateForm) {
+  estimateForm.addEventListener("submit", function (event) {
+    event.preventDefault();
+
+    const name = document.getElementById("name").value.trim();
+    const phone = document.getElementById("phone").value.trim();
+    const details = document.getElementById("details").value.trim();
+
+    const subject = `Estimate Request from ${name}`;
+    const body = `Name: ${name}\nPhone: ${phone}\n\nProject Details:\n${details}`;
+
+    const mailtoUrl =
+      `mailto:${ESTIMATE_EMAIL}` +
+      `?subject=${encodeURIComponent(subject)}` +
+      `&body=${encodeURIComponent(body)}`;
+
+    window.location.href = mailtoUrl;
+  });
 }
-
-function closeLightbox() {
-  lightbox.classList.remove("open");
-}
-
-document.addEventListener("click", (event) => {
-  if (!event.target.classList.contains("zoomable")) return;
-  const container = event.target.closest("#gallery-grid, #best-shots-grid");
-  if (!container) return;
-  const images = Array.from(container.querySelectorAll(".zoomable"));
-  openLightbox(container, images.indexOf(event.target));
-});
-
-lightboxClose.addEventListener("click", closeLightbox);
-
-lightbox.addEventListener("click", (event) => {
-  if (event.target === lightbox) closeLightbox();
-});
-
-lightboxPrev.addEventListener("click", (event) => {
-  event.stopPropagation();
-  showImage(currentIndex - 1);
-});
-
-lightboxNext.addEventListener("click", (event) => {
-  event.stopPropagation();
-  showImage(currentIndex + 1);
-});
-
-document.addEventListener("keydown", (event) => {
-  if (!lightbox.classList.contains("open")) return;
-  if (event.key === "Escape") closeLightbox();
-  if (event.key === "ArrowLeft") showImage(currentIndex - 1);
-  if (event.key === "ArrowRight") showImage(currentIndex + 1);
-});
-
-document.getElementById("estimate-form").addEventListener("submit", function (event) {
-  event.preventDefault();
-
-  const name = document.getElementById("name").value.trim();
-  const phone = document.getElementById("phone").value.trim();
-  const details = document.getElementById("details").value.trim();
-
-  const subject = `Estimate Request from ${name}`;
-  const body = `Name: ${name}\nPhone: ${phone}\n\nProject Details:\n${details}`;
-
-  const mailtoUrl =
-    `mailto:${ESTIMATE_EMAIL}` +
-    `?subject=${encodeURIComponent(subject)}` +
-    `&body=${encodeURIComponent(body)}`;
-
-  window.location.href = mailtoUrl;
-});

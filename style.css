@@ -41,6 +41,8 @@ body {
   font-weight: 700;
   font-size: 1.25rem;
   letter-spacing: 0.02em;
+  text-decoration: none;
+  color: inherit;
 }
 
 nav a {
@@ -117,6 +119,58 @@ nav a:hover {
 .placeholder {
   color: var(--color-muted);
   font-style: italic;
+}
+
+.page-intro {
+  color: var(--color-muted);
+  margin-top: -16px;
+  margin-bottom: 32px;
+}
+
+.teasers {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 24px;
+}
+
+.teaser-card {
+  display: block;
+  border: 1px solid #e4e7eb;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #fff;
+  text-decoration: none;
+  color: inherit;
+  transition: box-shadow 0.15s ease;
+}
+
+.teaser-card:hover {
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+}
+
+.teaser-card img {
+  width: 100%;
+  height: 260px;
+  object-fit: cover;
+  display: block;
+}
+
+.teaser-body {
+  padding: 20px 24px;
+}
+
+.teaser-body h3 {
+  margin: 0 0 6px;
+}
+
+.teaser-body p {
+  margin: 0 0 12px;
+  color: var(--color-muted);
+}
+
+.teaser-link {
+  font-weight: 600;
+  color: var(--color-accent);
 }
 
 .gallery-grid {
