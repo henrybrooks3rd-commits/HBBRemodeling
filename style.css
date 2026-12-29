@@ -17,8 +17,9 @@
   --color-text: #1f2933;
   --color-muted: #52606d;
   --color-accent: #b45309;
-  --color-accent-dark: #92400e;
-  --color-surface: #f5f2ee;
+  --color-button: #e8954a;
+  --color-button-hover: #f2a964;
+  --color-surface: #ece5da;
   --color-navy: #1b2e45;
   --color-line: #dfe3e8;
   --font-heading: "Zilla Slab", Georgia, serif;
@@ -27,6 +28,11 @@
 
 * {
   box-sizing: border-box;
+}
+
+/* Leaves room for the sticky header when a link jumps to a section. */
+html {
+  scroll-padding-top: 90px;
 }
 
 body {
@@ -51,7 +57,8 @@ h1 {
 }
 
 a:focus-visible,
-button:focus-visible {
+button:focus-visible,
+.zoomable:focus-visible {
   outline: 3px solid var(--color-accent);
   outline-offset: 3px;
 }
@@ -63,6 +70,10 @@ button:focus-visible {
 }
 
 .site-header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: #fff;
   border-bottom: 1px solid var(--color-line);
 }
 
@@ -329,14 +340,13 @@ nav a:hover {
 
   .about-inner {
     flex-direction: column;
-    text-align: center;
   }
 }
 
 .cta {
   display: inline-block;
-  background: var(--color-accent);
-  color: #fff;
+  background: var(--color-button);
+  color: var(--color-navy);
   padding: 14px 28px;
   border-radius: 6px;
   text-decoration: none;
@@ -344,11 +354,12 @@ nav a:hover {
 }
 
 .cta:hover {
-  background: var(--color-accent-dark);
+  background: var(--color-button-hover);
 }
 
 .cta-dark {
   background: var(--color-navy);
+  color: #fff;
 }
 
 .cta-dark:hover {
@@ -366,6 +377,7 @@ nav a:hover {
 
 .cta-outline {
   background: transparent;
+  color: #fff;
   box-shadow: inset 0 0 0 2px #8fa1b5;
 }
 
