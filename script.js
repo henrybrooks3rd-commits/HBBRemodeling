@@ -28,6 +28,8 @@ const PROJECTS = [
   {
     id: "kitchen",
     label: "Kitchen Remodel",
+    facts: "DeKalb · 6 weeks",
+    story: "The wrong cabinet showed up, and the microwave and oven sat too high. We reworked the cabinet to bring them down lower than standard.",
     summary: "New cabinets, countertops, tile backsplash, flooring and lighting, with a full storage wall and open shelves where a hutch used to stand.",
     pairs: [
       {
@@ -55,11 +57,14 @@ const PROJECTS = [
   {
     id: "bathroom",
     label: "Bathroom Remodel",
+    facts: "Chicago · 3 weeks",
+    story: "The storage wall came out taller than expected. I used AI to rework the layout so the cabinet and niches fit the space.",
     summary: "The corner tub and framed shower came out. In went a walk-in tile shower, a floating vanity, built-in storage and new flooring.",
     pairs: [
       {
-        before: ["before-after/brooks-bathroom/before2-cropped.jpg", "Old wood vanity under a wide mirror"],
+        before: ["before-after/brooks-bathroom/before2-plan.jpg", "Old wood vanity under a wide mirror, with a printed design taped to the wall"],
         after: ["best-shots/condo-remodel/shot-10.jpg", "Bathroom with a round mirror, brass lights and white tile"],
+        note: "See the picture taped to the wall? That's my mock-up, so everyone knew what we were building.",
       },
       {
         before: ["before-after/brooks-bathroom/before4.jpeg", "Corner tub beside a framed glass shower"],
@@ -74,6 +79,8 @@ const PROJECTS = [
   {
     id: "basement",
     label: "Basement Remodel",
+    facts: "DeKalb · 5 days",
+    story: "The trim lines weren't clean enough for me, so the baseboards came off.",
     summary: "Dark wood paneling gave way to bright walls, deep green trim and a wall of storage, turning a catch-all space into a bedroom, office and sitting area.",
     pairs: [
       {
@@ -89,19 +96,21 @@ const PROJECTS = [
         after: ["before-after/brooks-basement/after3.jpg", "Home office desk and round table under a small window"],
       },
       {
-        before: ["before-after/brooks-basement/before6.jpg", "Paneled basement corner filled with storage bins and toys"],
-        after: ["before-after/brooks-basement/after6.jpg", "Round table and chairs in front of the green fireplace"],
+        before: ["before-after/brooks-basement/before7.jpg", "Bed against dark wood paneling with a bookcase and desk"],
+        after: ["before-after/brooks-basement/after7.jpg", "Bed against a white wall with a painted yellow and green design"],
       },
     ],
     finished: [
       ["before-after/brooks-basement/after1.jpg", "Wall of white storage cabinets behind a bed and dark rug"],
-      ["before-after/brooks-basement/after7.jpg", "Bed against a white wall with a painted yellow and green design"],
     ],
   },
   {
     id: "condo",
     label: "Condo Remodel",
+    facts: "Chicago",
+    story: "I lived here first. It started with one bedroom full of junk that I turned into an office. People loved it, so I kept going. Now it's an Airbnb, and guests seem to like it as much as I did.",
     summary: "Bold accent walls, a home office and two bedrooms, each with its own colors and character.",
+    link: ["See the listing and guest reviews", "https://www.airbnb.com/rooms/1629308027871916983"],
     finished: [
       ["best-shots/condo-remodel/shot-1.jpg", "Living room with a gray sectional, a striped accent wall and tall windows"],
       ["best-shots/condo-remodel/shot-2.jpg", "Dining nook with a round table and cloud-shaped mirror on a striped wall"],
@@ -153,6 +162,12 @@ function createPair(pair, label) {
     figure.append(createPhoto(`images/${file}`, `${title}: ${description}`, `${label}: ${title}`), caption);
     element.appendChild(figure);
   });
+  if (pair.note) {
+    const note = document.createElement("p");
+    note.className = "pair-note";
+    note.textContent = pair.note;
+    element.appendChild(note);
+  }
   return element;
 }
 
@@ -161,7 +176,7 @@ function renderProjects() {
   const links = document.getElementById("project-links");
   if (!container || !links) return;
 
-  PROJECTS.forEach(({ id, label, summary, pairs = [], video, finished = [] }) => {
+  PROJECTS.forEach(({ id, label, facts, summary, story, link: outside, pairs = [], video, finished = [] }) => {
     const link = document.createElement("a");
     link.href = `#${id}`;
     link.textContent = label;
@@ -170,7 +185,8 @@ function renderProjects() {
     const section = document.createElement("section");
     section.id = id;
     section.className = "project";
-    section.innerHTML = `<h2>${label}</h2><p class="project-summary">${summary}</p>`;
+    const more = outside ? ` <a href="${outside[1]}" target="_blank" rel="noopener">${outside[0]} &rarr;</a>` : "";
+    section.innerHTML = `<h2>${label}</h2><p class="project-facts">${facts}</p><p class="project-summary">${summary}</p><p class="project-story">${story}${more}</p>`;
 
     if (pairs.length) {
       const grid = document.createElement("div");
