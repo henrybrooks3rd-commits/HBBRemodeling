@@ -702,9 +702,32 @@ nav a:hover {
 }
 
 .estimate-form {
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  gap: 16px;
+}
+
+.field {
+  display: grid;
   gap: 6px;
+  align-content: start;
+  min-width: 0;
+}
+
+.field-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+  gap: 16px;
+}
+
+.field-hint {
+  margin: -8px 0 0;
+  font-size: 0.9rem;
+  color: var(--color-muted);
+}
+
+.form-trap {
+  position: absolute;
+  left: -9999px;
 }
 
 .estimate-inner {
@@ -740,29 +763,84 @@ nav a:hover {
   text-decoration: none;
 }
 
-.form-note {
-  margin: 12px 0 0;
+.form-error {
+  margin: 0;
+  padding: 12px 16px;
+  border-radius: 6px;
+  background: #fdecea;
+  color: #8a1c12;
+}
+
+.form-error a {
+  color: inherit;
+  font-weight: 600;
+}
+
+.form-thanks {
+  align-self: start;
+  padding: 28px;
+  border-radius: 8px;
+  background: var(--color-surface);
+}
+
+.form-thanks:focus {
+  outline: none;
+}
+
+.form-thanks h3 {
+  margin: 0 0 8px;
+  font-size: 1.6rem;
+}
+
+.form-thanks p {
+  margin: 0;
+}
+
+.form-thanks a {
+  color: var(--color-brand);
+  font-weight: 600;
 }
 
 .estimate-form label {
   font-weight: 600;
-  margin-top: 12px;
+}
+
+.estimate-form label span {
+  font-weight: 400;
+  color: var(--color-muted);
 }
 
 .estimate-form input,
+.estimate-form select,
 .estimate-form textarea {
+  width: 100%;
   font: inherit;
+  color: inherit;
   padding: 10px 12px;
-  border: 1px solid #cbd2d9;
+  border: 1px solid #8b97a3;
   border-radius: 6px;
+  background: #fff;
+}
+
+.estimate-form select {
+  height: 47px;
 }
 
 .estimate-form button {
-  margin-top: 20px;
-  align-self: flex-start;
+  justify-self: start;
   border: none;
   cursor: pointer;
   font: inherit;
+  font-weight: 600;
+}
+
+.estimate-form button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+[hidden] {
+  display: none !important;
 }
 
 .lightbox {

@@ -1,5 +1,3 @@
-const ESTIMATE_EMAIL = "henrybrooks3rd@gmail.com";
-
 const navToggle = document.getElementById("nav-toggle");
 const siteNav = document.getElementById("site-nav");
 
@@ -286,25 +284,54 @@ if (lightbox) {
   });
 }
 
+// Estimate form: Formspree receives the request and emails it to Henry.
 const estimateForm = document.getElementById("estimate-form");
 
 if (estimateForm) {
-  estimateForm.addEventListener("submit", function (event) {
+  const { phone, email } = estimateForm.elements;
+  const submitButton = estimateForm.querySelector("button");
+  const errorMessage = document.getElementById("form-error");
+  const thanks = document.getElementById("form-thanks");
+
+  // Ask for a phone number or an email, but not both.
+  const checkContact = () => {
+    const missing = !phone.value.trim() && !email.value.trim();
+    phone.setCustomValidity(missing ? "Please add a phone number or an email so I can reach you." : "");
+  };
+  phone.addEventListener("input", checkContact);
+  email.addEventListener("input", checkContact);
+  submitButton.addEventListener("click", checkContact);
+
+  estimateForm.addEventListener("submit", async (event) => {
     event.preventDefault();
+    checkContact();
+    if (!estimateForm.reportValidity()) return;
 
-    const name = document.getElementById("name").value.trim();
-    const phone = document.getElementById("phone").value.trim();
-    const details = document.getElementById("details").value.trim();
+    errorMessage.hidden = true;
+    submitButton.disabled = true;
+    submitButton.textContent = "Sending...";
 
-    const subject = `Estimate Request from ${name}`;
-    const body = `Name: ${name}\nPhone: ${phone}\n\nProject Details:\n${details}`;
+    // Leave out blank fields, so a blank email isn't turned away as a bad one.
+    const request = new FormData(estimateForm);
+    [...request].forEach(([name, value]) => {
+      if (!value.trim()) request.delete(name);
+    });
 
-    const mailtoUrl =
-      `mailto:${ESTIMATE_EMAIL}` +
-      `?subject=${encodeURIComponent(subject)}` +
-      `&body=${encodeURIComponent(body)}`;
-
-    window.location.href = mailtoUrl;
-    document.getElementById("form-note").hidden = false;
+    try {
+      const response = await fetch(estimateForm.action, {
+        method: "POST",
+        body: request,
+        headers: { Accept: "application/json" },
+      });
+      if (!response.ok) throw new Error(`Form service answered ${response.status}`);
+      estimateForm.hidden = true;
+      thanks.hidden = false;
+      thanks.focus();
+    } catch (error) {
+      console.error(error);
+      errorMessage.hidden = false;
+      submitButton.disabled = false;
+      submitButton.textContent = "Send Request";
+    }
   });
 }
