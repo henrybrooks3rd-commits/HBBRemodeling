@@ -21,91 +21,99 @@ if (navToggle && siteNav) {
 const year = document.getElementById("year");
 if (year) year.textContent = new Date().getFullYear();
 
-// Before & After projects. To add one, copy a block below and change:
-// folder = folder name under images/before-after/, label = heading, summary = what was done,
-// pairs = which before{n}/after{n} photos to show, in order, with a short description of each
-// (put // in front of a line to hide that pair).
-const GALLERY_PROJECTS = [
+// The projects on the Our Work page. To add one, copy a block below and change:
+//   id = short name used in links (work.html#kitchen), label = heading, summary = what was done
+//   pairs = before and after photos, each one as [file under images/, short description]
+//   video = optional, the name of a video in Videos/ (needs a .mp4 and a .jpg preview image)
+//   finished = optional extra photos of the finished rooms, written the same way as the pairs
+const PROJECTS = [
   {
-    folder: "brooks-kitchen",
+    id: "kitchen",
     label: "Kitchen Remodel",
     summary: "New cabinets, countertops, tile backsplash, flooring and lighting, with a full storage wall and open shelves where a hutch used to stand.",
-    ext: "jpg",
     pairs: [
-      { n: 1, before: "Dark kitchen with old wood cabinets and a white refrigerator", after: "Bright kitchen with white upper cabinets, wood lower cabinets and white counters" },
-      { n: 2, before: "Wooden hutch and wine rack against a plain wall", after: "Built-in cabinets, white counters and open shelves where the hutch stood" },
-      { n: 4, before: "Old cooktop and microwave under dark cabinets", after: "Gas cooktop with a steel range hood and tile backsplash between white cabinets" },
-      { n: 6, before: "White refrigerator covered in photos beside dark cabinets and old ovens", after: "Stainless refrigerator and double wall ovens set into white cabinets" },
-      { n: 3, before: "Wooden hutch beside dark doors and old wall ovens", after: "Tall white storage cabinets, white counters and open wood shelves" },
-      { n: 8, before: "Pots crowded into a cabinet under the cooktop", after: "Deep drawer for pots under the new cooktop" },
-      { n: 7, before: "Old square floor tile with dark grout lines", after: "New cream floor tile with small dark accents" },
-      { n: 5, before: "Dark wood doors in the corner of the kitchen", after: "New oak doors beside the stainless refrigerator" },
+      {
+        before: ["before-after/brooks-kitchen/before1.jpg", "Dark kitchen with old wood cabinets and a white refrigerator"],
+        after: ["before-after/brooks-kitchen/after1.jpg", "Bright kitchen with white upper cabinets, wood lower cabinets and white counters"],
+      },
+      {
+        before: ["before-after/brooks-kitchen/before2.jpg", "Wooden hutch and wine rack against a plain wall"],
+        after: ["before-after/brooks-kitchen/after2.jpg", "Built-in cabinets, white counters and open shelves where the hutch stood"],
+      },
+      {
+        before: ["before-after/brooks-kitchen/before4.jpg", "Old cooktop and microwave under dark cabinets"],
+        after: ["before-after/brooks-kitchen/after4.jpg", "Gas cooktop with a steel range hood and tile backsplash between white cabinets"],
+      },
+      {
+        before: ["before-after/brooks-kitchen/before6.jpg", "White refrigerator covered in photos beside dark cabinets and old ovens"],
+        after: ["before-after/brooks-kitchen/after6.jpg", "Stainless refrigerator and double wall ovens set into white cabinets"],
+      },
+    ],
+    video: "brooks-kitchen",
+    finished: [
+      ["best-shots/brooks-kitchen/shot-1.jpg", "Kitchen with tall white cabinets, white counters and open wood shelves"],
     ],
   },
   {
-    folder: "brooks-basement",
-    label: "Basement Remodel",
-    summary: "Dark wood paneling gave way to bright walls, deep green trim and a wall of storage, turning a catch-all space into a bedroom, office and sitting area.",
-    ext: "jpg",
-    pairs: [
-      { n: 5, before: "Basement with dark wood paneling, a desk, exercise bench and toys", after: "Bright sitting area with a round table, four chairs and a green fireplace" },
-      { n: 1, before: "Dark paneled basement with a clothes rack and a bed", after: "Wall of white storage cabinets behind a bed and dark rug" },
-      { n: 7, before: "Bed against dark wood paneling", after: "Bed against a white wall with a painted yellow and green design" },
-      { n: 6, before: "Paneled basement corner filled with storage bins and toys", after: "Round table and chairs in front of the green fireplace" },
-      { n: 3, before: "Exercise bench and heater against dark paneling", after: "Home office desk and round table under a small window" },
-      { n: 4, before: "Plain wood-paneled wall and door", after: "White walls with framed art, green doors and green trim" },
-      { n: 2, before: "Clothes rack against dark wood paneling", after: "Light wood cabinets against white walls with green trim" },
-    ],
-  },
-  {
-    folder: "brooks-bathroom",
+    id: "bathroom",
     label: "Bathroom Remodel",
     summary: "The corner tub and framed shower came out. In went a walk-in tile shower, a floating vanity, built-in storage and new flooring.",
-    ext: "jpeg",
     pairs: [
-      { n: 2, before: "Old vanity, wide mirror and beige tile floor", after: "Floating vanity with a vessel sink, round mirror and brass lights" },
-      { n: 4, before: "Corner tub beside a framed glass shower", after: "Walk-in white tile shower beside built-in cabinets" },
-      { n: 6, before: "Corner tub surrounded by beige tile", after: "White tile shower with a dark green stripe and two built-in shelves" },
-      { n: 3, before: "Old wood vanity under a wide mirror", after: "Floating wood vanity under a round mirror with brass lights" },
-      { n: 7, before: "Corner tub, framed shower and beige floor tile", after: "Green tile shower floor, wood-look flooring and built-in cabinets" },
-      { n: 5, before: "Beige floor tile laid on the diagonal", after: "Wood-look flooring under the floating vanity" },
-      { n: 1, before: "Old toilet beside the vanity", after: "New toilet against white wainscoting" },
+      {
+        before: ["before-after/brooks-bathroom/before2-cropped.jpg", "Old wood vanity under a wide mirror"],
+        after: ["best-shots/condo-remodel/shot-10.jpg", "Bathroom with a round mirror, brass lights and white tile"],
+      },
+      {
+        before: ["before-after/brooks-bathroom/before4.jpeg", "Corner tub beside a framed glass shower"],
+        after: ["best-shots/condo-remodel/shot-8.jpg", "Bathroom with a glass shower and built-in white cabinets"],
+      },
+      {
+        before: ["before-after/brooks-bathroom/before7.jpeg", "Corner tub, framed shower and beige floor tile"],
+        after: ["best-shots/condo-remodel/shot-9.jpg", "Bathroom with a floating wood vanity, round mirror and glass shower"],
+      },
     ],
   },
-];
-
-// Best Shots. folder = folder name under images/best-shots/, shots = one description per photo,
-// in order: the first line describes shot-1, the second shot-2, and so on.
-const BEST_SHOTS_PROJECTS = [
   {
-    folder: "condo-remodel",
+    id: "basement",
+    label: "Basement Remodel",
+    summary: "Dark wood paneling gave way to bright walls, deep green trim and a wall of storage, turning a catch-all space into a bedroom, office and sitting area.",
+    pairs: [
+      {
+        before: ["before-after/brooks-basement/before5.jpg", "Basement with dark wood paneling, a desk, exercise bench and toys"],
+        after: ["before-after/brooks-basement/after5.jpg", "Bright sitting area with a round table, four chairs and a green fireplace"],
+      },
+      {
+        before: ["before-after/brooks-basement/before4.jpg", "Plain wood-paneled wall and door"],
+        after: ["before-after/brooks-basement/after4.jpg", "White walls with framed art, green doors and green trim"],
+      },
+      {
+        before: ["before-after/brooks-basement/before3.jpg", "Exercise bench and heater against dark paneling"],
+        after: ["before-after/brooks-basement/after3.jpg", "Home office desk and round table under a small window"],
+      },
+      {
+        before: ["before-after/brooks-basement/before6.jpg", "Paneled basement corner filled with storage bins and toys"],
+        after: ["before-after/brooks-basement/after6.jpg", "Round table and chairs in front of the green fireplace"],
+      },
+    ],
+    finished: [
+      ["before-after/brooks-basement/after1.jpg", "Wall of white storage cabinets behind a bed and dark rug"],
+      ["before-after/brooks-basement/after7.jpg", "Bed against a white wall with a painted yellow and green design"],
+    ],
+  },
+  {
+    id: "condo",
     label: "Condo Remodel",
-    ext: "jpg",
-    shots: [
-      "Living room with a gray sectional, a striped accent wall and tall windows",
-      "Dining nook with a round table and cloud-shaped mirror on a striped wall",
-      "Home office with an orange sofa against a blue-gray wall",
-      "Home office with a desk and geometric wall panels",
-      "Bedroom with a navy headboard and a floral accent wall",
-      "Blue-gray bedroom with a pink blanket and a wavy floor mirror",
-      "Blue-gray bedroom with a peach geometric wall design",
-      "Bathroom with a glass shower and built-in white cabinets",
-      "Bathroom with a floating wood vanity, round mirror and glass shower",
-      "Bathroom with a round mirror, brass lights and white tile",
+    summary: "Bold accent walls, a home office and two bedrooms, each with its own colors and character.",
+    finished: [
+      ["best-shots/condo-remodel/shot-1.jpg", "Living room with a gray sectional, a striped accent wall and tall windows"],
+      ["best-shots/condo-remodel/shot-2.jpg", "Dining nook with a round table and cloud-shaped mirror on a striped wall"],
+      ["best-shots/condo-remodel/shot-3.jpg", "Home office with an orange sofa against a blue-gray wall"],
+      ["best-shots/condo-remodel/shot-4.jpg", "Home office with a desk and geometric wall panels"],
+      ["best-shots/condo-remodel/shot-5.jpg", "Bedroom with a navy headboard and a floral accent wall"],
+      ["best-shots/condo-remodel/shot-6.jpg", "Blue-gray bedroom with a pink blanket and a wavy floor mirror"],
+      ["best-shots/condo-remodel/shot-7.jpg", "Blue-gray bedroom with a peach geometric wall design"],
     ],
   },
-  {
-    folder: "brooks-kitchen",
-    label: "Kitchen Remodel",
-    ext: "jpg",
-    shots: ["Kitchen with tall white cabinets, white counters and open wood shelves"],
-  },
-];
-
-// Add a new video here (file name under Videos/, without the extension, and display label)
-// to have it show up on the videos page. Each needs a {file}.mp4 and a {file}.jpg preview image.
-const VIDEOS = [
-  { file: "brooks-kitchen", label: "Kitchen Remodel" },
 ];
 
 // Builds one clickable photo. Pages show the small copy from images/thumbs/ so they load fast, and the
@@ -124,75 +132,77 @@ function createPhoto(path, alt, caption) {
   return img;
 }
 
-function renderGallery() {
-  const container = document.getElementById("gallery-projects");
+function createVideo(file, label) {
+  const video = document.createElement("video");
+  video.src = `Videos/${file}.mp4`;
+  video.poster = `Videos/${file}.jpg`;
+  video.controls = true;
+  video.playsInline = true;
+  video.preload = "none";
+  video.setAttribute("aria-label", `${label} video`);
+  return video;
+}
+
+function createPair(pair, label) {
+  const element = document.createElement("div");
+  element.className = "gallery-pair";
+  ["before", "after"].forEach((side) => {
+    const title = side === "before" ? "Before" : "After";
+    const [file, description] = pair[side];
+    const figure = document.createElement("figure");
+    const caption = document.createElement("figcaption");
+    caption.textContent = title;
+    figure.append(createPhoto(`images/${file}`, `${title}: ${description}`, `${label}: ${title}`), caption);
+    element.appendChild(figure);
+  });
+  return element;
+}
+
+function renderProjects() {
+  const container = document.getElementById("projects");
   const links = document.getElementById("project-links");
   if (!container || !links) return;
 
-  GALLERY_PROJECTS.forEach((project) => {
+  PROJECTS.forEach(({ id, label, summary, pairs = [], video, finished = [] }) => {
     const link = document.createElement("a");
-    link.href = `#${project.folder}`;
-    link.textContent = project.label;
+    link.href = `#${id}`;
+    link.textContent = label;
     links.appendChild(link);
 
     const section = document.createElement("section");
-    section.id = project.folder;
-    section.className = "gallery-project";
-    section.innerHTML = `
-      <h2>${project.label}</h2>
-      <p class="project-summary">${project.summary}</p>
-      <div class="gallery-grid"></div>
-    `;
+    section.id = id;
+    section.className = "project";
+    section.innerHTML = `<h2>${label}</h2><p class="project-summary">${summary}</p>`;
+
+    if (pairs.length) {
+      const grid = document.createElement("div");
+      grid.className = "gallery-grid";
+      pairs.forEach((pair) => grid.appendChild(createPair(pair, label)));
+      section.appendChild(grid);
+    }
+
+    const extras = finished.map(([file, description]) => createPhoto(`images/${file}`, description, label));
+    if (video) extras.unshift(createVideo(video, label));
+    if (extras.length) {
+      if (pairs.length) {
+        const heading = document.createElement("h3");
+        heading.textContent = "The finished space";
+        section.appendChild(heading);
+      }
+      const grid = document.createElement("div");
+      grid.className = extras.length === 2 ? "finished-grid two" : "finished-grid";
+      grid.append(...extras);
+      section.appendChild(grid);
+    }
+
     container.appendChild(section);
-    const grid = section.querySelector(".gallery-grid");
-
-    project.pairs.forEach((photos) => {
-      const pair = document.createElement("div");
-      pair.className = "gallery-pair";
-      ["before", "after"].forEach((side) => {
-        const title = side === "before" ? "Before" : "After";
-        const path = `images/before-after/${project.folder}/${side}${photos.n}.${project.ext}`;
-        const figure = document.createElement("figure");
-        const caption = document.createElement("figcaption");
-        caption.textContent = title;
-        figure.append(createPhoto(path, `${title}: ${photos[side]}`, `${project.label}: ${title}`), caption);
-        pair.appendChild(figure);
-      });
-      grid.appendChild(pair);
-    });
   });
+
+  // The sections are added after the page loads, so jump to the one in the link now.
+  if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
 }
 
-function renderBestShots() {
-  const grid = document.getElementById("best-shots-grid");
-  if (!grid) return;
-
-  BEST_SHOTS_PROJECTS.forEach((project) => {
-    project.shots.forEach((description, i) => {
-      const path = `images/best-shots/${project.folder}/shot-${i + 1}.${project.ext}`;
-      grid.appendChild(createPhoto(path, description, project.label));
-    });
-  });
-}
-
-function renderVideos() {
-  const grid = document.getElementById("videos-grid");
-  if (!grid) return;
-
-  VIDEOS.forEach((video) => {
-    const card = document.createElement("div");
-    card.className = "video-card";
-    card.innerHTML = `
-      <video src="Videos/${video.file}.mp4" poster="Videos/${video.file}.jpg" aria-label="${video.label} video" controls playsinline preload="none"></video>
-      <h2>${video.label}</h2>
-    `;
-    grid.appendChild(card);
-  });
-}
-
-renderGallery();
-renderBestShots();
-renderVideos();
+renderProjects();
 
 const lightbox = document.getElementById("lightbox");
 
@@ -229,7 +239,7 @@ if (lightbox) {
   };
 
   const openFrom = (photo) => {
-    const container = photo.closest(".gallery-grid, #best-shots-grid");
+    const container = photo.closest(".project");
     if (!container) return;
     const images = Array.from(container.querySelectorAll(".zoomable"));
     openLightbox(container, images.indexOf(photo));

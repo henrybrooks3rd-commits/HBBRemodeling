@@ -429,6 +429,18 @@ nav a:hover {
   grid-column: span 3;
 }
 
+.card a {
+  display: inline-block;
+  margin-top: 12px;
+  font-weight: 600;
+  color: #92400e;
+  text-decoration: none;
+}
+
+.card a:hover {
+  text-decoration: underline;
+}
+
 @media (max-width: 800px) {
   .card,
   .card:nth-child(-n + 2) {
@@ -449,7 +461,7 @@ nav a:hover {
 
 .teasers {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
   gap: 24px;
 }
 
@@ -470,7 +482,7 @@ nav a:hover {
 
 .teaser-card img {
   width: 100%;
-  height: 260px;
+  height: 220px;
   object-fit: cover;
   display: block;
 }
@@ -513,11 +525,11 @@ nav a:hover {
   background: var(--color-surface);
 }
 
-.gallery-project {
+.project {
   margin-top: 72px;
 }
 
-.gallery-project h2 {
+.project h2 {
   margin: 0 0 8px;
 }
 
@@ -540,14 +552,6 @@ nav a:hover {
 
 .gallery-pair:first-child:nth-last-child(odd) img {
   aspect-ratio: 4 / 3;
-}
-
-/* The bathroom's lead "after" is a tall photo: show it square, from the top, so the mirror and vanity both fit. */
-@media (min-width: 801px) {
-  #brooks-bathroom .gallery-pair:first-child img {
-    aspect-ratio: 1;
-    object-position: top;
-  }
 }
 
 .gallery-pair figure {
@@ -578,23 +582,53 @@ nav a:hover {
   cursor: zoom-in;
 }
 
-.best-shots-grid {
+.project h3 {
+  margin: 36px 0 14px;
+  font-size: 1.4rem;
+}
+
+.finished-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 16px;
 }
 
-.best-shots-grid img {
-  width: 100%;
-  height: 290px;
-  object-fit: cover;
-  border-radius: 8px;
-  cursor: zoom-in;
-  display: block;
+.finished-grid.two {
+  grid-template-columns: repeat(2, 1fr);
 }
 
-.best-shots-grid img:first-child:nth-last-child(3n + 2) {
+.finished-grid img,
+.finished-grid video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.finished-grid.two img,
+.finished-grid.two video {
+  aspect-ratio: 16 / 9;
+}
+
+.finished-grid img {
+  cursor: zoom-in;
+}
+
+.finished-grid video {
+  background: #000;
+}
+
+/* Fills the first row when the photos don't divide evenly by three. */
+.finished-grid:not(.two) img:first-child:nth-last-child(3n + 1) {
+  grid-column: 1 / -1;
+  aspect-ratio: 21 / 9;
+}
+
+.finished-grid:not(.two) img:first-child:nth-last-child(3n + 2) {
   grid-column: span 2;
+  aspect-ratio: auto;
+  height: 100%;
 }
 
 @media (max-width: 800px) {
@@ -609,7 +643,8 @@ nav a:hover {
   }
 
   .gallery-grid,
-  .best-shots-grid {
+  .finished-grid,
+  .finished-grid.two {
     grid-template-columns: 1fr;
   }
 
@@ -618,13 +653,10 @@ nav a:hover {
     aspect-ratio: 3 / 4;
   }
 
-  .best-shots-grid img:first-child:nth-last-child(3n + 2) {
+  .finished-grid:not(.two) img:first-child:nth-last-child(n) {
     grid-column: auto;
-  }
-
-  .best-shots-grid img {
     height: auto;
-    aspect-ratio: 3 / 2;
+    aspect-ratio: 4 / 3;
   }
 }
 
@@ -667,25 +699,6 @@ nav a:hover {
   .logo-text span {
     display: none;
   }
-}
-
-.videos-grid {
-  display: grid;
-  gap: 32px;
-  max-width: 960px;
-}
-
-.video-card video {
-  width: 100%;
-  aspect-ratio: 16 / 9;
-  background: #000;
-  border-radius: 8px;
-  display: block;
-}
-
-.video-card h2 {
-  font-size: 1.15rem;
-  margin: 12px 0 0;
 }
 
 .estimate-form {
