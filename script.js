@@ -17,6 +17,10 @@ if (navToggle && siteNav) {
   });
 }
 
+// Keep the copyright year in the footer current.
+const year = document.getElementById("year");
+if (year) year.textContent = new Date().getFullYear();
+
 // Add a new project here to have it show up in the gallery automatically:
 // folder = folder name under images/before-after/, label = heading, summary = what was done,
 // pairs = which before{n}/after{n} photos to show, in order (leave a number out to hide that pair).
@@ -39,7 +43,7 @@ const GALLERY_PROJECTS = [
     folder: "brooks-bathroom",
     label: "Bathroom Remodel",
     summary: "The corner tub and framed shower came out. In went a walk-in tile shower, a floating vanity, built-in storage and new flooring.",
-    pairs: [7, 2, 4, 6, 3, 5, 1],
+    pairs: [2, 4, 6, 3, 7, 5, 1],
     ext: "jpeg",
   },
 ];

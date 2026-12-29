@@ -232,15 +232,79 @@ nav a:hover {
 .about-inner {
   display: flex;
   align-items: center;
-  gap: 32px;
+  gap: 48px;
 }
 
-.about-photo {
-  width: 140px;
-  height: 140px;
-  border-radius: 50%;
+/* Photos styled like paint chips: picture, three colors from Henry's outfit, a name */
+.style-chips {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  flex: 0 0 640px;
+}
+
+.style-chip {
+  margin: 0;
+  background: #fff;
+  border: 1px solid var(--color-line);
+  border-radius: 4px;
+  overflow: hidden;
+  box-shadow: 0 4px 14px rgba(27, 46, 69, 0.14);
+}
+
+.style-chip img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 5;
   object-fit: cover;
-  flex-shrink: 0;
+}
+
+.style-swatches {
+  display: flex;
+  height: 32px;
+  border-bottom: 1px solid #c9d0d8; /* keeps a white swatch from blending into the card */
+}
+
+.style-swatches i {
+  flex: 1;
+}
+
+.style-chip figcaption {
+  padding: 10px 12px 12px;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--color-navy);
+  text-align: left;
+}
+
+@media (max-width: 1080px) {
+  .about-inner {
+    flex-direction: column;
+    gap: 28px;
+  }
+
+  .style-chips,
+  .about-text {
+    flex: none;
+    width: 100%;
+    max-width: 640px;
+  }
+}
+
+@media (max-width: 480px) {
+  .style-chips {
+    gap: 8px;
+  }
+
+  .style-swatches {
+    height: 22px;
+  }
+
+  .style-chip figcaption {
+    padding: 8px 6px 10px;
+    font-size: 14px;
+  }
 }
 
 .about-inner .about-text h2 {
@@ -464,6 +528,14 @@ nav a:hover {
 
 .gallery-pair:first-child:nth-last-child(odd) img {
   aspect-ratio: 4 / 3;
+}
+
+/* The bathroom's lead "after" is a tall photo: show it square, from the top, so the mirror and vanity both fit. */
+@media (min-width: 801px) {
+  #brooks-bathroom .gallery-pair:first-child img {
+    aspect-ratio: 1;
+    object-position: top;
+  }
 }
 
 .gallery-pair figure {
