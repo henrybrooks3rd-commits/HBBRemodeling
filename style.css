@@ -76,7 +76,7 @@ nav a:hover {
   background: var(--color-text);
 }
 
-@media (max-width: 700px) {
+@media (max-width: 980px) {
   .logo {
     font-size: 1.05rem;
   }
@@ -312,6 +312,7 @@ nav a:hover {
 
 .gallery-pair .gallery-labels {
   display: flex;
+  width: 100%;
   border-top: 1px solid #e4e7eb;
 }
 
@@ -343,6 +344,25 @@ nav a:hover {
   border-radius: 8px;
   cursor: zoom-in;
   display: block;
+}
+
+.videos-grid {
+  display: grid;
+  gap: 32px;
+  max-width: 800px;
+}
+
+.video-card video {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #000;
+  border-radius: 8px;
+  display: block;
+}
+
+.video-card h2 {
+  font-size: 1.15rem;
+  margin: 12px 0 0;
 }
 
 .estimate-form {

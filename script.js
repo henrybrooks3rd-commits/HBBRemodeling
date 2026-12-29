@@ -22,12 +22,20 @@ if (navToggle && siteNav) {
 const GALLERY_PROJECTS = [
   { folder: "brooks-bathroom", label: "Brooks Bathroom", pairCount: 7, ext: "jpeg" },
   { folder: "brooks-basement", label: "Brooks Basement", pairCount: 7, ext: "jpg" },
+  { folder: "brooks-kitchen", label: "Brooks Kitchen", pairCount: 8, ext: "jpg" },
 ];
 
 // Add a new project here (folder name under images/best-shots/, display label, and
 // how many shot{n} photos it has) to have it show up in the best shots gallery.
 const BEST_SHOTS_PROJECTS = [
   { folder: "condo-remodel", label: "Condo Remodel", shotCount: 10, ext: "jpg" },
+  { folder: "brooks-kitchen", label: "Brooks Kitchen", shotCount: 1, ext: "jpg" },
+];
+
+// Add a new video here (file name under Videos/, without the extension, and display label)
+// to have it show up on the videos page. Each needs a {file}.mp4 and a {file}.jpg preview image.
+const VIDEOS = [
+  { file: "brooks-kitchen", label: "Brooks Kitchen" },
 ];
 
 function renderGallery() {
@@ -67,8 +75,24 @@ function renderBestShots() {
   });
 }
 
+function renderVideos() {
+  const grid = document.getElementById("videos-grid");
+  if (!grid) return;
+
+  VIDEOS.forEach((video) => {
+    const card = document.createElement("div");
+    card.className = "video-card";
+    card.innerHTML = `
+      <video src="Videos/${video.file}.mp4" poster="Videos/${video.file}.jpg" aria-label="${video.label} video" controls playsinline preload="none"></video>
+      <h2>${video.label}</h2>
+    `;
+    grid.appendChild(card);
+  });
+}
+
 renderGallery();
 renderBestShots();
+renderVideos();
 
 const lightbox = document.getElementById("lightbox");
 
