@@ -283,6 +283,23 @@ nav a:hover {
   background: var(--color-accent-dark);
 }
 
+.cta-dark {
+  background: var(--color-navy);
+}
+
+.cta-dark:hover {
+  background: #2a4566;
+}
+
+.section.cta-band h2 {
+  margin-bottom: 8px;
+}
+
+.cta-band p {
+  margin: 0 0 24px;
+  color: var(--color-muted);
+}
+
 .cta-outline {
   background: transparent;
   box-shadow: inset 0 0 0 2px #8fa1b5;
@@ -609,6 +626,14 @@ nav a:hover {
   color: var(--color-muted);
 }
 
+.estimate-email {
+  display: block;
+  margin-top: 4px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--color-navy);
+}
+
 .estimate-phone {
   font-family: var(--font-heading);
   font-size: 2rem;
@@ -647,10 +672,10 @@ nav a:hover {
   display: none;
   position: fixed;
   inset: 0;
-  background: rgba(0, 0, 0, 0.85);
+  background: rgba(0, 0, 0, 0.92);
   align-items: center;
   justify-content: center;
-  padding: 40px;
+  padding: 40px 100px 72px;
   cursor: zoom-out;
   z-index: 100;
 }
@@ -664,6 +689,18 @@ nav a:hover {
   max-height: 100%;
   border-radius: 4px;
   cursor: default;
+}
+
+.lightbox-caption {
+  position: fixed;
+  bottom: 24px;
+  left: 0;
+  right: 0;
+  margin: 0;
+  color: #fff;
+  font-weight: 600;
+  text-align: center;
+  pointer-events: none;
 }
 
 .lightbox-close,
@@ -707,6 +744,40 @@ nav a:hover {
 
 .lightbox-next {
   right: 24px;
+}
+
+/* On phones the photo fills the width, with the caption and arrows below it. */
+@media (max-width: 800px) {
+  .lightbox {
+    padding: 76px 0 136px;
+  }
+
+  .lightbox img {
+    border-radius: 0;
+  }
+
+  .lightbox-close {
+    top: 16px;
+    right: 16px;
+  }
+
+  .lightbox-caption {
+    bottom: 96px;
+  }
+
+  .lightbox-nav {
+    top: auto;
+    bottom: 28px;
+    transform: none;
+  }
+
+  .lightbox-prev {
+    left: calc(50% - 68px);
+  }
+
+  .lightbox-next {
+    right: calc(50% - 68px);
+  }
 }
 
 .site-footer {

@@ -85,11 +85,11 @@ function renderGallery() {
       pair.className = "gallery-pair";
       pair.innerHTML = `
         <figure>
-          <img src="${path}/before${n}.${project.ext}" alt="${project.label} - before ${n}" class="zoomable" loading="lazy">
+          <img src="${path}/before${n}.${project.ext}" alt="${project.label} - before ${n}" data-caption="${project.label}: Before" class="zoomable" loading="lazy">
           <figcaption>Before</figcaption>
         </figure>
         <figure>
-          <img src="${path}/after${n}.${project.ext}" alt="${project.label} - after ${n}" class="zoomable" loading="lazy">
+          <img src="${path}/after${n}.${project.ext}" alt="${project.label} - after ${n}" data-caption="${project.label}: After" class="zoomable" loading="lazy">
           <figcaption>After</figcaption>
         </figure>
       `;
@@ -107,6 +107,7 @@ function renderBestShots() {
       const img = document.createElement("img");
       img.src = `images/best-shots/${project.folder}/shot-${i}.${project.ext}`;
       img.alt = `${project.label} - photo ${i}`;
+      img.dataset.caption = project.label;
       img.className = "zoomable best-shot";
       img.loading = "lazy";
       grid.appendChild(img);
@@ -137,6 +138,7 @@ const lightbox = document.getElementById("lightbox");
 
 if (lightbox) {
   const lightboxImg = document.getElementById("lightbox-img");
+  const lightboxCaption = document.getElementById("lightbox-caption");
   const lightboxClose = document.getElementById("lightbox-close");
   const lightboxPrev = document.getElementById("lightbox-prev");
   const lightboxNext = document.getElementById("lightbox-next");
@@ -149,6 +151,7 @@ if (lightbox) {
     const img = galleryImages[currentIndex];
     lightboxImg.src = img.src;
     lightboxImg.alt = img.alt;
+    lightboxCaption.textContent = img.dataset.caption;
   };
 
   const openLightbox = (container, index) => {
