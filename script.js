@@ -39,10 +39,23 @@ const VIDEOS = [
 ];
 
 function renderGallery() {
-  const grid = document.getElementById("gallery-grid");
-  if (!grid) return;
+  const container = document.getElementById("gallery-projects");
+  const links = document.getElementById("project-links");
+  if (!container || !links) return;
 
   GALLERY_PROJECTS.forEach((project) => {
+    const link = document.createElement("a");
+    link.href = `#${project.folder}`;
+    link.textContent = project.label;
+    links.appendChild(link);
+
+    const section = document.createElement("section");
+    section.id = project.folder;
+    section.className = "gallery-project";
+    section.innerHTML = `<h2>${project.label}</h2><div class="gallery-grid"></div>`;
+    container.appendChild(section);
+    const grid = section.querySelector(".gallery-grid");
+
     for (let i = 1; i <= project.pairCount; i++) {
       const pair = document.createElement("div");
       pair.className = "gallery-pair";
@@ -122,7 +135,7 @@ if (lightbox) {
 
   document.addEventListener("click", (event) => {
     if (!event.target.classList.contains("zoomable")) return;
-    const container = event.target.closest("#gallery-grid, #best-shots-grid");
+    const container = event.target.closest(".gallery-grid, #best-shots-grid");
     if (!container) return;
     const images = Array.from(container.querySelectorAll(".zoomable"));
     openLightbox(container, images.indexOf(event.target));

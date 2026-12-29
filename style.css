@@ -287,6 +287,33 @@ nav a:hover {
   color: var(--color-accent);
 }
 
+.project-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.project-links a {
+  padding: 8px 16px;
+  border: 1px solid #e4e7eb;
+  border-radius: 6px;
+  text-decoration: none;
+  color: var(--color-accent);
+  font-weight: 600;
+}
+
+.project-links a:hover {
+  background: var(--color-surface);
+}
+
+.gallery-project {
+  margin-top: 48px;
+}
+
+.gallery-project h2 {
+  margin: 0 0 20px;
+}
+
 .gallery-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
