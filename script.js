@@ -84,6 +84,10 @@ const PROJECTS = [
     summary: "Dark wood paneling gave way to bright walls, deep green trim and a wall of storage, turning a catch-all space into a bedroom, office and sitting area.",
     pairs: [
       {
+        before: ["before-after/brooks-basement/before1.jpg", "Clothes racks, a bed and an office chair against dark wood paneling"],
+        after: ["before-after/brooks-basement/after1.jpg", "Wall of white storage cabinets behind a bed and dark rug"],
+      },
+      {
         before: ["before-after/brooks-basement/before5.jpg", "Basement with dark wood paneling, a desk, exercise bench and toys"],
         after: ["before-after/brooks-basement/after5.jpg", "Bright sitting area with a round table, four chairs and a green fireplace"],
       },
@@ -99,9 +103,6 @@ const PROJECTS = [
         before: ["before-after/brooks-basement/before7.jpg", "Bed against dark wood paneling with a bookcase and desk"],
         after: ["before-after/brooks-basement/after7.jpg", "Bed against a white wall with a painted yellow and green design"],
       },
-    ],
-    finished: [
-      ["before-after/brooks-basement/after1.jpg", "Wall of white storage cabinets behind a bed and dark rug"],
     ],
   },
   {
